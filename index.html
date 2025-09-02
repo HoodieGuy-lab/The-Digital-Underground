@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Digital Underground</title>
+<link rel="icon" type="image/png" href="Logo2.png">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&family=Share+Tech+Mono&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<style>
+  :root {
+    --bg-primary: #0a0a0a;
+    --bg-secondary: #111111;
+    --primary: #00ff8c;
+    --secondary: #0066ff;
+    --text: #ffffff;
+    --text-secondary: #888888;
+    --card-bg: rgba(255, 255, 255, 0.05);
+    --border: rgba(255, 255, 255, 0.1);
+    --font-heading: 'Chakra Petch', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-body: 'Space Grotesk', sans-serif;
+  }
+
+  html, body {
+    min-height: 100%;
+    background: var(--bg-primary);
+    color: var(--text);
+    font-family: var(--font-body);
+    margin: 0;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(0, 255, 140, 0.08) 0%, transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(0, 102, 255, 0.08) 0%, transparent 25%);
+  }
+
+  nav {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: rgba(10, 10, 10, 0.95);
+    border-bottom: 1px solid var(--primary);
+    padding: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    box-shadow: 0 0 20px rgba(0, 255, 140, 0.1);
+  }
+
+  nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    padding: 0.5rem 1rem;
+    position: relative;
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+  }
+
+  nav a::before {
+    content: '[';
+    color: var(--primary);
+    margin-right: 0.5rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  nav a::after {
+    content: ']';
+    color: var(--primary);
+    margin-left: 0.5rem;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+
+  nav a:hover {
+    background: transparent;
+    color: var(--primary);
+  }
+
+  nav a:hover::before,
+  nav a:hover::after {
+    opacity: 1;
+  }
+
+  nav a.active {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+  }
+
+  header {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: var(--bg-primary);
+    padding: 0 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: repeating-linear-gradient(
+      transparent 0%,
+      transparent 48%,
+      var(--border) 50%,
+      transparent 52%,
+      transparent 100%
+    );
+    background-size: 100px 100px;
+    animation: grid 20s linear infinite;
+    opacity: 0.1;
+  }
+
+  @keyframes grid {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-50%) rotate(45deg); }
+  }
+
+  header h1 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 3.2rem;
+    color: var(--accent);
+    margin-bottom: 18px;
+    letter-spacing: 0.03em;
+    text-shadow: 0 2px 12px #e0e7ff80;
+  }
+
+  header p {
+    font-size: 1.25rem;
+    color: #5a5a7a;
+    margin-bottom: 32px;
+    font-weight: 500;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 15px 38px;
+    border-radius: 50px;
+    background: linear-gradient(45deg, var(--primary), var(--secondary));
+    color: var(--bg-primary);
+    font-weight: bold;
+    font-size: 1.1rem;
+    border: none;
+    box-shadow: 0 4px 18px 0 #e0e7ff60;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+
+  .btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.2),
+      transparent
+    );
+    transition: 0.5s;
+  }
+
+  .btn:hover::before {
+    left: 100%;
+  }
+
+  section {
+    max-width: 900px;
+    margin: 60px auto 0 auto;
+    padding: 60px 24px 40px 24px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+
+  section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  }
+
+  section h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 2.5rem;
+    color: var(--accent);
+    margin-bottom: 24px;
+    position: relative;
+  }
+
+  section h2::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -8px;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .team-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    transition: transform 0.2s ease;
+  }
+
+  .team-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+  }
+
+  footer {
+    text-align: center;
+    padding: 40px 20px;
+    background: #111;
+    color: #777;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--primary), transparent);
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Responsive Design */
+  @media (max-width: 768px) {
+    header h1 { font-size: 3rem; }
+    nav { justify-content: center; padding: 15px; }
+    nav a { padding: 8px 15px; font-size: 0.9rem; }
+    section { padding: 60px 20px; }
+    section h2 { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#about">About</a>
+  <a href="#invite">Join Us</a>
+  <a href="#rules">Rules</a>
+  <a href="#team">Team</a>
+</nav>
+
+<header>
+  <h1 class="glow">The Digital Underground</h1>
+  <p>Enter a world where technology meets community. Join our vibrant digital sanctuary where innovation, gaming, and genuine connections thrive.</p>
+  <a href="#invite" class="btn">Join The Revolution</a>
+</header>
+
+<section id="about">
+  <h2>About Us</h2>
+  <p>The Digital Underground is more than just a Discord server - it's a thriving ecosystem of tech enthusiasts, gamers, and creative minds. We're building a future where everyone belongs, where ideas flow freely, and where connections last.</p>
+</section>
+
+<section id="invite">
+  <h2>Join Our Community</h2>
+  <p>Ready to be part of something extraordinary? Join thousands of like-minded individuals in The Digital Underground.</p>
+  <div style="margin-top:30px;">
+    <a href="https://discord.com/invite/YnKAHVfPsN" class="btn">
+      <i class="fab fa-discord"></i> Join Discord
+    </a>
+  </div>
+</section>
+
+<section id="rules">
+  <h2>Community Guidelines</h2>
+  <ul class="rules-list">
+    <li class="rule-item">🤝 Be respectful and inclusive to all members</li>
+    <li class="rule-item">🚫 No harassment, hate speech, or inappropriate content</li>
+    <li class="rule-item">💬 Keep discussions civil and constructive</li>
+    <li class="rule-item">📜 Follow Discord's Terms of Service</li>
+  </ul>
+</section>
+
+<section id="team">
+  <h2>Meet The Team</h2>
+  <div class="team-grid">
+    <div class="team-card">
+      <h3>Server Admins</h3>
+      <p>Our dedicated administrators ensure the server runs smoothly and maintain our community standards.</p>
+    </div>
+    <div class="team-card">
+      <h3>Moderators</h3>
+      <p>Our mod team works tirelessly to keep the community safe and welcoming for everyone.</p>
+    </div>
+    <div class="team-card">
+      <h3>Event Coordinators</h3>
+      <p>Creating and managing exciting events to keep our community engaged and connected.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-content">
+    <p>&copy; 2025 The Digital Underground. All rights reserved.</p>
+    <p style="margin-top:10px;font-size:0.8rem;">Built with ❤️ by the community</p>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 100) {
+      nav.classList.add('scrolled');
+    } else {
+      nav.classList.remove('scrolled');
+    }
+  });
+
+  // Smooth scroll for anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.querySelector(this.getAttribute('href')).scrollIntoView({
+        behavior: 'smooth'
+      });
+    });
+  });
+
+  // Intersection Observer for fade-in animations
+  const sections = document.querySelectorAll('section');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fadeIn 1s ease-out forwards';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  sections.forEach(section => {
+    section.style.opacity = '0';
+    observer.observe(section);
+  });
+
+  // Update active link on scroll
+  const updateActiveLink = () => {
+    const sections = document.querySelectorAll('section');
+    const navLinks = document.querySelectorAll('nav a');
+    
+    sections.forEach(section => {
+      const rect = section.getBoundingClientRect();
+      if (rect.top <= 150 && rect.bottom >= 150) {
+        const id = section.getAttribute('id');
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === `#${id}`) {
+            link.classList.add('active');
+          }
+        });
+      }
+    });
+  };
+
+  window.addEventListener('scroll', updateActiveLink);
+  updateActiveLink();
+</script>
+
+</body>
+</html>
